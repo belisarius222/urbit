@@ -1266,7 +1266,6 @@
   ::  |le: arvo event-loop engine
   ::
   ++  le
-    ~%  %le  ..le  ~
     =|  $:  ::  run: list of worklists
             ::  out: pending output
             ::  gem: worklist metadata
@@ -1285,6 +1284,20 @@
                      ==
         ==
     ::
+    ::  Version the loop jet independently of kernel state migrations.
+    ::  The hint must cover the door so it survives changes to run and sol.
+    ::
+    ~%  %arvo-loop-v1  ..le
+      ==
+        %loop  loop
+        %abet  abet
+        %call  call
+        %take  take
+        %step  step
+        %poke  poke
+        %peek  peek
+        %jump  jump
+      ==
     |_  [[pit=vase vil=vile] soul]
     +*  this  .
         sol   +<+
@@ -1819,6 +1832,59 @@
 =/  pit=vase  !>(..part)
 =/  vil=vile  (viol p.pit)
 ::
+::  Stable hooks for the native kernel. Keep the public core's four
+::  arm axes and the persistent soul independent of this interface.
+::
+=>  ~%  %arvo-v1  ..part
+      ==
+        %engine   kernel-engine
+        %restore  kernel-restore
+        %decode   de-omen-gate
+        %encode   en-omen-gate
+        %parse    kernel-parse
+        %compile  kernel-compile
+        %hash     kernel-hash
+        %trace    kernel-trace
+      ==
+    |%
+    ++  kernel-engine
+      |=  state=soul
+      =/  eng  le:part
+      eng(+< [[pit vil] state])
+    ++  de-omen-gate    de-omen
+    ++  en-omen-gate    en-omen
+    ++  kernel-parse    ream
+    ++  kernel-compile  slap
+    ++  kernel-hash     shaz
+    ++  kernel-trace
+      |=  tag=term
+      |.  (cain !>(poke/tag))
+    ++  kernel-restore
+      |=  hir=$<(%grub heir)
+      ^-  soul
+      =|  soul
+      =*  sol  -
+      ::  store persistent state
+      ::
+      =.  sol
+        ?-  -.hir
+          ?(%240 %239 %238 %237 %236 %235)  (next-soul:a235 soul.hir)
+          %234                              soul.hir
+        ==
+      ::  clear compiler caches
+      ::
+      =.  van.mod  (~(run by van.mod) |=(=vane vane(worm *worm)))
+      ::
+      %-  %+  need:wyrd  kel.ver.zen
+          ^-  wynn
+          :~  hoon/hoon-version
+              arvo/arvo
+              lull/;;(@ud q:(slap lul.mod limb/%lull))
+              zuse/;;(@ud q:(slap zus.mod limb/%zuse))
+          ==
+      sol
+    --
+::
 ::  arvo state, as a discriminable sample
 ::
 =|  [_arvo soul]
@@ -1827,28 +1893,12 @@
 ::  +load: upgrade from previous state
 ::
 ++  load                                                ::   +4
+  ~%  %load  ..kernel-engine  ~
   |=  hir=$<(%grub heir)
   ^-  ^
   ~|  %load
   ~>  %spin.['load/arvo']
-  ::  store persistent state
-  ::
-  =.  sol
-    ?-  -.hir
-      ?(%240 %239 %238 %237 %236 %235)  (next-soul:a235 soul.hir)
-      %234                              soul.hir
-    ==
-  ::  clear compiler caches
-  ::
-  =.  van.mod  (~(run by van.mod) |=(=vane vane(worm *worm)))
-  ::
-  %-  %+  need:wyrd  kel.ver.zen
-      ^-  wynn
-      :~  hoon/hoon-version
-          arvo/arvo
-          lull/;;(@ud q:(slap lul.mod limb/%lull))
-          zuse/;;(@ud q:(slap zus.mod limb/%zuse))
-      ==
+  =.  sol  (kernel-restore hir)
   ::  restore working state and resume
   ::
   =/  zef=(each (pair (list ovum) soul) (trap ^))
@@ -1861,6 +1911,7 @@
 ::  +peek: external inspect
 ::
 ++  peek                                                ::  +22
+  ~%  %peek  ..kernel-engine  ~
   |=  $:  lyc=gang
           $=  nom
           %+  each  path
@@ -1887,6 +1938,7 @@
 ::  +poke: external apply
 ::
 ++  poke                                                ::  +23
+  ~%  %poke  ..kernel-engine  ~
   |=  [now=@da ovo=ovum]
   ^-  ^
   ~>  %spin.['poke/arvo']
@@ -1912,6 +1964,7 @@
 ::  +wish: external compute
 ::
 ++  wish                                                ::  +10
+  ~%  %wish  ..kernel-engine  ~
   |=  txt=@
   ~>  %spin.['wish/arvo']
   q:(slap zus.mod (ream txt))
